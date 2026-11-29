@@ -12,149 +12,52 @@
 
 <nav class="nav">
   <div class="inner">
-    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>pidreams</a>
+    <a class="brand" href="/">pidreams</a>
     <div class="nav-links">
       <a href="/pifleet/" aria-current="page">PiFleet</a>
       <a href="/pifleet/demo/">Demo</a>
-      <a href="/pifleet/#install">Install</a>
-      <a href="https://github.com/PiDreams/PiFleet">Source</a>
-    </div>
-    <div class="nav-actions">
-      <a class="btn small" href="/">Studio</a>
-      <a class="btn small solid" href="/pifleet/demo/">Open the demo</a>
+      <a href="https://github.com/PiDreams/PiFleet">GitHub</a>
+      <a href="https://discord.gg/cGz5ckHxfj">Discord</a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div class="cols">
-      <div>
-        <div class="micro" style="margin-bottom:1rem">pifleet · 2.0.0</div>
-        <h1 class="display">Your network,<br><span class="accent">at a glance</span></h1>
-        <p class="lede">
-          One Python file that watches the Raspberry Pis and Linux boxes on your network,
-          and runs commands on them. Metrics over SSH or a tiny agent, a command runner on
-          every host, reboot and shutdown without opening a shell.
-        </p>
-        <div class="meta">
-          <span class="who">Python 3.8+</span>
-          <span class="mono">·</span>
-          <span>standard library only</span>
-          <span class="mono">·</span>
-          <span>1671 lines</span>
-          <span class="mono">·</span>
-          <span>runs on a Pi Zero</span>
-        </div>
-        <div class="actions">
-          <a class="btn solid" href="/pifleet/demo/">Open the demo</a>
-          <a class="btn" href="https://github.com/PiDreams/PiFleet">Source on GitHub</a>
-          <a class="btn" href="#install">Quick start</a>
-        </div>
-        <div class="chips">
-          <a class="chip primary" href="#install"><span class="dot"></span>One file</a>
-          <a class="chip" href="#agents">Agents</a>
-          <a class="chip" href="#commands">Command runner</a>
-          <a class="chip" href="#security">Security</a>
-          <a class="chip" href="#specs">Specs</a>
-        </div>
-      </div>
-
-      <div class="panel" aria-label="PiFleet dashboard, sample data">
-        <div class="panel-bar">
-          <span class="state" style="margin-left:0"><i></i>live</span>
-          <span class="name">PiFleet</span>
-          <span class="tag">5 hosts</span>
-          <span class="state">sample data</span>
-        </div>
-        <div class="hosts">
-          <div class="host">
-            <div class="id"><b>pi5-build</b><span>ubuntu@192.168.1.42</span></div>
-            <div class="bars">
-              <div class="bar"><span>CPU</span><span class="track"><i class="fill" style="width:34%"></i></span><span>34%</span></div>
-              <div class="bar"><span>RAM</span><span class="track"><i class="fill" style="width:56%"></i></span><span>56%</span></div>
-              <div class="bar"><span>DISK</span><span class="track"><i class="fill" style="width:46%"></i></span><span>46%</span></div>
-            </div>
-            <span class="flag">ssh</span>
-          </div>
-          <div class="host">
-            <div class="id"><b>pi4-media</b><span>pi@192.168.1.24</span></div>
-            <div class="bars">
-              <div class="bar"><span>CPU</span><span class="track"><i class="fill" style="width:3%"></i></span><span>3%</span></div>
-              <div class="bar"><span>RAM</span><span class="track"><i class="fill" style="width:57%"></i></span><span>57%</span></div>
-              <div class="bar"><span>DISK</span><span class="track"><i class="fill" style="width:45%"></i></span><span>45%</span></div>
-            </div>
-            <span class="flag">ssh</span>
-          </div>
-          <div class="host">
-            <div class="id"><b>pi-zero-garage</b><span>agent · 4s ago</span></div>
-            <div class="bars">
-              <div class="bar"><span>CPU</span><span class="track"><i class="fill" style="width:9%"></i></span><span>9%</span></div>
-              <div class="bar"><span>RAM</span><span class="track"><i class="fill" style="width:54%"></i></span><span>54%</span></div>
-              <div class="bar"><span>DISK</span><span class="track"><i class="fill" style="width:36%"></i></span><span>36%</span></div>
-            </div>
-            <span class="flag agent">agent</span>
-          </div>
-          <div class="host">
-            <div class="id"><b>truenas</b><span>root@192.168.1.10</span></div>
-            <div class="bars">
-              <div class="bar"><span>CPU</span><span class="track"><i class="fill" style="width:26%"></i></span><span>26%</span></div>
-              <div class="bar hot"><span>RAM</span><span class="track"><i class="fill" style="width:47%"></i></span><span>47%</span></div>
-              <div class="bar"><span>DISK</span><span class="track"><i class="fill" style="width:53%"></i></span><span>53%</span></div>
-            </div>
-            <span class="flag">ssh</span>
-          </div>
-          <div class="host">
-            <div class="id"><b>pi-b-bench</b><span>no route to host</span></div>
-            <div class="bars">
-              <div class="bar"><span>—</span><span class="track"></span><span>—</span></div>
-            </div>
-            <span class="flag off">offline</span>
-          </div>
-        </div>
-        <div class="panel-foot"><span>4 / 5 online</span><span>14% avg cpu</span></div>
-      </div>
-    </div>
+    <h1 class="display">PiFleet</h1>
+    <p class="lede">
+      One Python file that watches the Raspberry Pis and Linux boxes on your network, and runs
+      commands on them. Metrics over SSH or a small agent, reboot and shutdown from the page,
+      and nothing to install beyond Python.
+    </p>
+    <p class="spec-line" style="margin-top:1.5rem">
+      2.0.0 &nbsp;·&nbsp; Python 3.8+ &nbsp;·&nbsp; standard library only &nbsp;·&nbsp;
+      1671 lines &nbsp;·&nbsp; runs on a Pi Zero
+    </p>
+    <p class="links">
+      <a href="/pifleet/demo/">open the demo</a>
+      <a href="#install">quick start</a>
+      <a href="https://github.com/PiDreams/PiFleet">source</a>
+    </p>
   </div>
 </header>
 
-<div class="wave" aria-hidden="true">
-  <svg viewBox="0 0 1510 160" preserveAspectRatio="none" fill="none">
-    <defs>
-      <linearGradient id="w1" x1="0" y1="0" x2="1510" y2="0" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#8d4b45" stop-opacity="0"/>
-        <stop offset="0.5" stop-color="#e9e2d8" stop-opacity="0.65"/>
-        <stop offset="1" stop-color="#8d4b45" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <g stroke="url(#w1)" stroke-width="1.4" stroke-dasharray="3 3" stroke-linecap="round">
-      <path d="M-23 44 C 500 164 1000 4 1510 44" opacity="0.10"/>
-      <path d="M-23 52 C 500 172 1000 12 1510 52" opacity="0.13"/>
-      <path d="M-23 60 C 500 180 1000 20 1510 60" opacity="0.16"/>
-      <path d="M-23 68 C 500 188 1000 28 1510 68" opacity="0.20"/>
-      <path d="M-23 76 C 500 196 1000 36 1510 76" opacity="0.24"/>
-      <path d="M-23 84 C 500 204 1000 44 1510 84" opacity="0.20"/>
-      <path d="M-23 92 C 500 212 1000 52 1510 92" opacity="0.16"/>
-      <path d="M-23 100 C 500 220 1000 60 1510 100" opacity="0.13"/>
-      <path d="M-23 108 C 500 228 1000 68 1510 108" opacity="0.10"/>
-    </g>
-  </svg>
-</div>
+<main class="wrap">
+  <div class="doc">
 
-<section class="section">
-  <div class="wrap">
-    <div class="prose">
+    <nav class="doc-nav" aria-label="On this page">
+      <h4>On this page</h4>
+      <a href="#overview">What it is</a>
+      <a href="#install">Quick start</a>
+      <a href="#hosts">Add a host</a>
+      <a href="#service">Keep it running</a>
+      <a href="#agents">Agents</a>
+      <a href="#commands">Commands</a>
+      <a href="#security">Security</a>
+      <a href="#specs">Specs</a>
+    </nav>
 
-      <div class="toc">
-        <a class="chip" href="#overview">Overview</a>
-        <a class="chip" href="#install">Quick start</a>
-        <a class="chip" href="#hosts">Add a host</a>
-        <a class="chip" href="#service">Keep it running</a>
-        <a class="chip" href="#agents">Agents</a>
-        <a class="chip" href="#commands">Commands</a>
-        <a class="chip" href="#security">Security</a>
-        <a class="chip" href="#specs">Specs</a>
-      </div>
+    <div class="doc-body prose">
 
       <h2 id="overview">What it is</h2>
       <p>
@@ -173,6 +76,7 @@
       <p>
         Offline hosts stay on the page with the reason they failed, usually
         <code>Connection timed out</code> or <code>Permission denied (publickey)</code>.
+        The <a href="/pifleet/demo/">demo</a> is that page running on sample hosts.
       </p>
 
       <h2 id="install">Quick start</h2>
@@ -280,45 +184,21 @@ sudo chmod 440 /etc/sudoers.d/pifleet</code></pre>
         </tbody>
       </table>
 
-      <div class="note" style="margin-top:2.5rem">
-        <strong>Want to see it first?</strong> The
-        <a href="/pifleet/demo/" style="color:#e9e2d8;text-decoration:underline;text-underline-offset:3px">demo</a>
-        runs on sample data in the browser — the cards, the filter, the command sheet — with nothing
-        to install.
+      <div class="note">
+        <strong>Before you expose it:</strong> PiFleet is a dashboard for your own network. It has
+        one login and no per-user permissions, so anyone who reaches the port sees every host and
+        can run commands on them.
       </div>
 
     </div>
   </div>
-</section>
-
-<div class="wave" aria-hidden="true">
-  <svg viewBox="0 0 1510 160" preserveAspectRatio="none" fill="none">
-    <defs>
-      <linearGradient id="w2" x1="0" y1="0" x2="1510" y2="0" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#8d4b45" stop-opacity="0"/>
-        <stop offset="0.5" stop-color="#e9e2d8" stop-opacity="0.65"/>
-        <stop offset="1" stop-color="#8d4b45" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <g stroke="url(#w2)" stroke-width="1.4" stroke-dasharray="3 3" stroke-linecap="round">
-      <path d="M-23 44 C 500 164 1000 4 1510 44" opacity="0.10"/>
-      <path d="M-23 52 C 500 172 1000 12 1510 52" opacity="0.13"/>
-      <path d="M-23 60 C 500 180 1000 20 1510 60" opacity="0.16"/>
-      <path d="M-23 68 C 500 188 1000 28 1510 68" opacity="0.20"/>
-      <path d="M-23 76 C 500 196 1000 36 1510 76" opacity="0.24"/>
-      <path d="M-23 84 C 500 204 1000 44 1510 84" opacity="0.20"/>
-      <path d="M-23 92 C 500 212 1000 52 1510 92" opacity="0.16"/>
-      <path d="M-23 100 C 500 220 1000 60 1510 100" opacity="0.13"/>
-      <path d="M-23 108 C 500 228 1000 68 1510 108" opacity="0.10"/>
-    </g>
-  </svg>
-</div>
+</main>
 
 <footer>
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>pidreams</a>
+        <a class="brand" href="/">pidreams</a>
         <p>PiFleet is a PiDreams project. One file, no database, runs on hardware you already own.</p>
       </div>
       <div class="foot-nav">
@@ -332,7 +212,7 @@ sudo chmod 440 /etc/sudoers.d/pifleet</code></pre>
           <h4>Studio</h4>
           <a href="/">PiDreams</a>
           <a href="/#people">People</a>
-          <a href="https://github.com/PiDreams">GitHub org</a>
+          <a href="https://github.com/PiDreams">GitHub</a>
         </div>
         <div class="foot-col">
           <h4>Elsewhere</h4>
