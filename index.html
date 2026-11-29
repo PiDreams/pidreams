@@ -3,74 +3,354 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PiDreams</title>
-<meta name="description" content="PiDreams is a small studio building things for, and on, Raspberry Pis. Makers of PiFleet.">
-<link rel="stylesheet" href="assets/site.css">
+<title>PiDreams — small tools for Raspberry Pis</title>
+<meta name="description" content="PiDreams is a two-person studio building small, open tools for Raspberry Pis and Linux boxes. Makers of PiFleet.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<div class="top"><div class="row">
-  <span class="brand">PiDreams</span> <span class="ver">studio</span>
-  <nav class="nav">
-    <a href="https://pifleet.pidreams.xyz/">pifleet</a>
-    <a href="https://github.com/PiDreams">github</a>
-    <a href="https://discord.gg/cGz5ckHxfj">discord</a>
-  </nav>
-</div></div>
+<nav class="nav">
+  <div class="inner">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>pidreams</a>
+    <div class="nav-links">
+      <a href="/pifleet/">PiFleet</a>
+      <a href="#projects">Projects</a>
+      <a href="#people">People</a>
+      <a href="#support">Support</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn small" href="https://github.com/PiDreams">GitHub</a>
+      <a class="btn small solid" href="https://discord.gg/cGz5ckHxfj">Discord</a>
+    </div>
+  </div>
+</nav>
 
-<h1>PiDreams</h1>
+<header class="hero">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h1 class="display">A studio for<br>the <span class="accent">Pi in the corner</span></h1>
+        <p class="lede">
+          We build small, open tools for Raspberry Pis and the Linux boxes beside them.
+          The kind of software that fits on one screen, reads in a sitting, and runs on
+          hardware you already own.
+        </p>
+        <div class="meta">
+          <span class="who">Kofu &amp; Ryan</span>
+          <span class="mono">·</span>
+          <span>one project, every repo public</span>
+        </div>
+        <div class="actions">
+          <a class="btn solid" href="/pifleet/">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/>
+            </svg>
+            PiFleet
+          </a>
+          <a class="btn" href="/pifleet/demo/">See the demo</a>
+          <a class="btn" href="https://github.com/PiDreams">GitHub</a>
+        </div>
+        <div class="chips">
+          <a class="chip primary" href="/pifleet/#install"><span class="dot"></span>Setup in one file</a>
+          <a class="chip" href="/pifleet/#agents">Agents</a>
+          <a class="chip" href="/pifleet/#commands">Command runner</a>
+          <a class="chip" href="/pifleet/#specs">Specs</a>
+        </div>
+      </div>
 
-<p>A small studio that builds things for, and on, Raspberry Pis.</p>
+      <div class="panel" aria-label="PiFleet, showing sample hosts">
+        <div class="panel-bar">
+          <span class="state" style="margin-left:0"><i></i>live</span>
+          <span class="name">PiFleet</span>
+          <span class="tag">2.0.0 · 5 hosts</span>
+          <span class="state">from /proc</span>
+        </div>
+        <div class="hosts">
+          <div class="host">
+            <div class="id"><b>pi5-build</b><span>ubuntu@192.168.1.42</span></div>
+            <div class="bars">
+              <div class="bar"><span>CPU</span><span class="track"><i class="fill" style="width:34%"></i></span><span>34%</span></div>
+              <div class="bar"><span>RAM</span><span class="track"><i class="fill" style="width:56%"></i></span><span>56%</span></div>
+              <div class="bar"><span>DISK</span><span class="track"><i class="fill" style="width:46%"></i></span><span>46%</span></div>
+            </div>
+            <span class="flag">ssh</span>
+          </div>
+          <div class="host">
+            <div class="id"><b>pi4-media</b><span>pi@192.168.1.24</span></div>
+            <div class="bars">
+              <div class="bar"><span>CPU</span><span class="track"><i class="fill" style="width:3%"></i></span><span>3%</span></div>
+              <div class="bar"><span>RAM</span><span class="track"><i class="fill" style="width:57%"></i></span><span>57%</span></div>
+              <div class="bar"><span>DISK</span><span class="track"><i class="fill" style="width:45%"></i></span><span>45%</span></div>
+            </div>
+            <span class="flag">ssh</span>
+          </div>
+          <div class="host">
+            <div class="id"><b>pi-zero-garage</b><span>agent · 4s ago</span></div>
+            <div class="bars">
+              <div class="bar"><span>CPU</span><span class="track"><i class="fill" style="width:9%"></i></span><span>9%</span></div>
+              <div class="bar"><span>RAM</span><span class="track"><i class="fill" style="width:54%"></i></span><span>54%</span></div>
+              <div class="bar"><span>DISK</span><span class="track"><i class="fill" style="width:36%"></i></span><span>36%</span></div>
+            </div>
+            <span class="flag agent">agent</span>
+          </div>
+          <div class="host">
+            <div class="id"><b>truenas</b><span>root@192.168.1.10</span></div>
+            <div class="bars">
+              <div class="bar"><span>CPU</span><span class="track"><i class="fill" style="width:26%"></i></span><span>26%</span></div>
+              <div class="bar hot"><span>RAM</span><span class="track"><i class="fill" style="width:47%"></i></span><span>47%</span></div>
+              <div class="bar"><span>DISK</span><span class="track"><i class="fill" style="width:53%"></i></span><span>53%</span></div>
+            </div>
+            <span class="flag">ssh</span>
+          </div>
+          <div class="host">
+            <div class="id"><b>pi-b-bench</b><span>no route to host</span></div>
+            <div class="bars">
+              <div class="bar"><span>—</span><span class="track"></span><span>—</span></div>
+            </div>
+            <span class="flag off">offline</span>
+          </div>
+        </div>
+        <div class="panel-foot"><span>4 / 5 online</span><span>57&nbsp;°C hottest</span></div>
+      </div>
+    </div>
+  </div>
+</header>
 
-<p>
-  We started PiDreams because we kept writing the same small tools for our own Pis &mdash;
-  a status page, a bot, a script that turns a fan on at 60&nbsp;&deg;C &mdash; and figured
-  other people might want them too. Everything we publish is open source, runs on hardware
-  you already own, and is small enough to read in a sitting.
-</p>
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 1510 160" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="w1" x1="0" y1="0" x2="1510" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#8d4b45" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#e9e2d8" stop-opacity="0.65"/>
+        <stop offset="1" stop-color="#8d4b45" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g stroke="url(#w1)" stroke-width="1.4" stroke-dasharray="3 3" stroke-linecap="round">
+      <path d="M-23 44 C 500 164 1000 4 1510 44" opacity="0.10"/>
+      <path d="M-23 52 C 500 172 1000 12 1510 52" opacity="0.13"/>
+      <path d="M-23 60 C 500 180 1000 20 1510 60" opacity="0.16"/>
+      <path d="M-23 68 C 500 188 1000 28 1510 68" opacity="0.20"/>
+      <path d="M-23 76 C 500 196 1000 36 1510 76" opacity="0.24"/>
+      <path d="M-23 84 C 500 204 1000 44 1510 84" opacity="0.20"/>
+      <path d="M-23 92 C 500 212 1000 52 1510 92" opacity="0.16"/>
+      <path d="M-23 100 C 500 220 1000 60 1510 100" opacity="0.13"/>
+      <path d="M-23 108 C 500 228 1000 68 1510 108" opacity="0.10"/>
+    </g>
+  </svg>
+</div>
 
-<h2>Projects</h2>
+<section class="section" id="what">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#e9e2d8" stroke-width="1.5"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span>
+        <span class="micro">what we make</span>
+      </div>
+      <h2 class="display">Tools that <span class="accent">stay small</span></h2>
+      <p>
+        PiFleet is the first of them. Every decision in it points the same way: one file,
+        no services to run, a machine you can read end to end before you trust it with root.
+      </p>
+    </div>
 
-<ul>
-  <li>
-    <a href="https://pifleet.pidreams.xyz/">PiFleet</a> &mdash; a dashboard for the Pis and
-    servers on your network: live metrics over SSH or a tiny agent, a command runner, reboot
-    and shutdown. One Python file, no database.
-    (<a href="https://github.com/PiDreams/PiFleet">source</a>)
-  </li>
-  <li>
-    <a href="https://github.com/PiDreams">Everything else</a> &mdash; scripts, bots and
-    half-finished ideas, as they happen. Every repository is public.
-  </li>
-</ul>
+    <div class="grid">
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 8h12M6 12h12M6 16h8"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+        <h3>One file</h3>
+        <p>pifleet.py, the whole server. No pip, no database, no container — copy it over and run it.</p>
+      </article>
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M7 10l-4 2 4 2M17 10l4 2-4 2M13 6l-2 12"/></svg>
+        <h3>SSH or an agent</h3>
+        <p>Read a box over SSH with your key, or let it report in when it sits behind NAT with no port open.</p>
+      </article>
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 3-3 3M13 16h4"/></svg>
+        <h3>Commands that return</h3>
+        <p>Anything through sh: stdout, stderr, the exit code and how long it took, back on the card.</p>
+      </article>
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 4v8"/><path d="M7.5 7a7 7 0 1 0 9 0"/></svg>
+        <h3>Reboot, shutdown</h3>
+        <p>Two sudo rules and two buttons, so restarting a machine never needs a shell session.</p>
+      </article>
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+        <h3>Small enough for a Zero</h3>
+        <p>37 MB resident with five hosts, standard library only, Python 3.8 and newer.</p>
+      </article>
+      <article class="card">
+        <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+        <h3>Plain files</h3>
+        <p>Hosts and one PBKDF2 hash in pifleet.json. Nothing else to back up or migrate.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-<h2>People</h2>
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 1510 160" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="w2" x1="0" y1="0" x2="1510" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#8d4b45" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#e9e2d8" stop-opacity="0.65"/>
+        <stop offset="1" stop-color="#8d4b45" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g stroke="url(#w2)" stroke-width="1.4" stroke-dasharray="3 3" stroke-linecap="round">
+      <path d="M-23 44 C 500 164 1000 4 1510 44" opacity="0.10"/>
+      <path d="M-23 52 C 500 172 1000 12 1510 52" opacity="0.13"/>
+      <path d="M-23 60 C 500 180 1000 20 1510 60" opacity="0.16"/>
+      <path d="M-23 68 C 500 188 1000 28 1510 68" opacity="0.20"/>
+      <path d="M-23 76 C 500 196 1000 36 1510 76" opacity="0.24"/>
+      <path d="M-23 84 C 500 204 1000 44 1510 84" opacity="0.20"/>
+      <path d="M-23 92 C 500 212 1000 52 1510 92" opacity="0.16"/>
+      <path d="M-23 100 C 500 220 1000 60 1510 100" opacity="0.13"/>
+      <path d="M-23 108 C 500 228 1000 68 1510 108" opacity="0.10"/>
+    </g>
+  </svg>
+</div>
 
-<ul>
-  <li>Kofu &mdash; founder</li>
-  <li>Ryan &mdash; co-founder</li>
-</ul>
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#e9e2d8" stroke-width="1.5"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/></svg></span>
+        <span class="micro">projects</span>
+      </div>
+      <h2 class="display">What exists <span class="accent">so far</span></h2>
+      <p>One finished tool and an org full of smaller ones. We would rather ship a page we can defend than a roadmap.</p>
+    </div>
 
-<h2>Elsewhere</h2>
+    <div class="split">
+      <article class="card wide">
+        <h3>PiFleet</h3>
+        <p style="max-width:34rem">
+          A dashboard for the Pis and servers on your network. Live CPU, memory, disk and
+          temperature over SSH or a tiny agent, a command runner on every host, and reboot
+          and shutdown without opening a shell. One Python file, no database.
+        </p>
+        <a class="more" href="/pifleet/">Read the docs</a>
+        <span style="color:rgba(233,226,216,.2);margin:0 .5rem">·</span>
+        <a class="more" href="/pifleet/demo/" style="color:rgba(233,226,216,.7);border-color:rgba(233,226,216,.25)">Open the demo</a>
+      </article>
+      <article class="card">
+        <h3>github.com/PiDreams</h3>
+        <p>
+          Scripts, bots and half-finished ideas, as they happen. Every repository is public,
+          issues are open, and nothing needs an account to read.
+        </p>
+        <a class="more" href="https://github.com/PiDreams">Browse the org</a>
+      </article>
+    </div>
+  </div>
+</section>
 
-<ul>
-  <li><a href="https://github.com/PiDreams">github.com/PiDreams</a> &mdash; commits, releases, issues</li>
-  <li><a href="https://discord.gg/cGz5ckHxfj">Discord</a> &mdash; updates and whatever we are building that week</li>
-</ul>
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 1510 160" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="w3" x1="0" y1="0" x2="1510" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#8d4b45" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#e9e2d8" stop-opacity="0.65"/>
+        <stop offset="1" stop-color="#8d4b45" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g stroke="url(#w3)" stroke-width="1.4" stroke-dasharray="3 3" stroke-linecap="round">
+      <path d="M-23 44 C 500 164 1000 4 1510 44" opacity="0.10"/>
+      <path d="M-23 52 C 500 172 1000 12 1510 52" opacity="0.13"/>
+      <path d="M-23 60 C 500 180 1000 20 1510 60" opacity="0.16"/>
+      <path d="M-23 68 C 500 188 1000 28 1510 68" opacity="0.20"/>
+      <path d="M-23 76 C 500 196 1000 36 1510 76" opacity="0.24"/>
+      <path d="M-23 84 C 500 204 1000 44 1510 84" opacity="0.20"/>
+      <path d="M-23 92 C 500 212 1000 52 1510 92" opacity="0.16"/>
+      <path d="M-23 100 C 500 220 1000 60 1510 100" opacity="0.13"/>
+      <path d="M-23 108 C 500 228 1000 68 1510 108" opacity="0.10"/>
+    </g>
+  </svg>
+</div>
 
-<h2>Support</h2>
+<section class="section" id="people">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">
+        <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="#e9e2d8" stroke-width="1.5"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M15 20c0-2.6 1.6-4.6 4-4.6"/></svg></span>
+        <span class="micro">people</span>
+      </div>
+      <h2 class="display">Two of us, <span class="accent">no roadmap meetings</span></h2>
+      <p>We work on this between other things, which is exactly why everything is small enough to finish.</p>
+    </div>
 
-<p>
-  Donations go into hardware, hosting and the electricity bill:
-  <a href="https://paypal.me/pidream">paypal.me/pidream</a>. Opening an issue or telling us
-  what broke is just as useful.
-</p>
+    <div class="split">
+      <article class="card">
+        <div class="person">
+          <span class="face" aria-hidden="true">K</span>
+          <span><span class="name">Kofu</span><br><span class="role">founder</span></span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="person">
+          <span class="face" aria-hidden="true">R</span>
+          <span><span class="name">Ryan</span><br><span class="role">co-founder</span></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-<hr>
+<section class="section" id="support">
+  <div class="wrap">
+    <div class="note">
+      <strong>Support.</strong> Everything here is free and stays that way. Donations go into
+      hardware, hosting and the electricity bill —
+      <a href="https://paypal.me/pidream" style="color:#e9e2d8;text-decoration:underline;text-underline-offset:3px">paypal.me/pidream</a>.
+      Opening an issue or telling us what broke in
+      <a href="https://discord.gg/cGz5ckHxfj" style="color:#e9e2d8;text-decoration:underline;text-underline-offset:3px">Discord</a>
+      is just as useful.
+    </div>
+  </div>
+</section>
 
 <footer>
-  &copy; 2026 PiDreams. Built on a Raspberry Pi, probably.
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>pidreams</a>
+        <p>Small, open tools for Raspberry Pis and the Linux boxes beside them.</p>
+      </div>
+      <div class="foot-nav">
+        <div class="foot-col">
+          <h4>Projects</h4>
+          <a href="/pifleet/">PiFleet</a>
+          <a href="/pifleet/demo/">PiFleet demo</a>
+          <a href="https://github.com/PiDreams">GitHub org</a>
+        </div>
+        <div class="foot-col">
+          <h4>Studio</h4>
+          <a href="#people">People</a>
+          <a href="#support">Support</a>
+          <a href="mailto:hello@pidreams.xyz">hello@pidreams.xyz</a>
+        </div>
+        <div class="foot-col">
+          <h4>Elsewhere</h4>
+          <a href="https://discord.gg/cGz5ckHxfj">Discord</a>
+          <a href="https://paypal.me/pidream">PayPal</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 PiDreams</span>
+      <span>Built on a Raspberry Pi, probably.</span>
+    </div>
+  </div>
 </footer>
+
+<script>
+  var nav = document.querySelector(".nav");
+  var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
+  onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
+</script>
 
 </body>
 </html>

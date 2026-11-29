@@ -1,51 +1,32 @@
-# PiDreams website
+# pidreams.xyz
 
-The static site for **pidreams.xyz** and the PiFleet docs. Plain HTML, one stylesheet, no
-build step, no dependencies.
+The PiDreams site. Static HTML, served by GitHub Pages from this branch.
 
 ```
-index.html        PiDreams studio: what we build, people, elsewhere, support
-assets/site.css   the whole theme
-404.html          not found
-CNAME             pidreams.xyz
+index.html              the studio: hero, what we make, projects, people, support
+pifleet/index.html      PiFleet: hero panel, docs, install, agents, commands, specs
+pifleet/demo/index.html the dashboard on sample data (filter, command sheet)
+assets/site.css         the whole theme: type, hairlines, cards, wave dividers
+assets/fonts/           Polysans, Cormorant Garamond, Poppins — self-hosted, no CDN
+404.html                themed not-found page
+CNAME                   pidreams.xyz
 ```
 
-The PiFleet site is not in this repository: it lives in the `website` branch of
-**PiDreams/PiFleet** and is published at `pifleet.pidreams.xyz`, with its own Pages site and
-`CNAME` pointing at `pidreams.github.io`.
+Nothing is built. Edit the HTML or the stylesheet and reload.
 
-## Publishing
+## Preview
 
-Settings → Pages → Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
-The domain `pidreams.xyz` is already in `CNAME`; add the DNS records at your provider:
-
-| Type | Name | Value |
-| --- | --- | --- |
-| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
-| CNAME | `www` | `pidreams.github.io` |
-
-Then tick **Enforce HTTPS** once the certificate is ready.
-
-Links are relative, so the site also works at `https://pidreams.github.io/pidreams/`
-before the domain is live.
-
-## Look and feel
-
-Palette, type and components come from the PiFleet app: paper `#f4f3ee`, ink `#17160f`,
-hairlines, one burnt-orange accent `#a83a15`, serif headings, monospace only for data and
-code. Everything is a CSS variable at the top of `assets/site.css` — change those and the
-whole site follows.
-
-Pages are plain text with a contents column, tables and code blocks: no cards, no hero
-image, no JavaScript on the docs page.
-
-## Editing
-
-There is no templating. Open the file for the page and edit the markup; the words on the
-page are the words in the file.
-
-```bash
-cd pidreams
-python3 -m http.server 8090
+```sh
+python -m http.server 8090 --bind 127.0.0.1
 # http://127.0.0.1:8090/
 ```
+
+Links are root-absolute (`/assets/site.css`, `/pifleet/`), so serve from this
+directory rather than opening the files directly.
+
+## Fonts
+
+PolysansBulky and PolysansSlimItalic are the display faces. Cormorant Garamond
+(headline accents, wordmark) and Poppins (body) are the OFL fonts, downloaded as
+latin-subset `woff2` into `assets/fonts/`; nothing is fetched from Google at
+runtime.
