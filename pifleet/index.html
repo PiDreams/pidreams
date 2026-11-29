@@ -37,6 +37,20 @@
     <a href="https://github.com/PiDreams/PiFleet">source</a>
   </p>
 
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#overview">What it is</a></li>
+      <li><a href="#install">Quick start</a></li>
+      <li><a href="#hosts">Add a host</a></li>
+      <li><a href="#service">Keep it running</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#specs">Specs</a></li>
+    </ul>
+  </nav>
+
   <figure>
     <a href="/assets/img/pifleet-dashboard.png" aria-label="Open the full-size screenshot">
       <img src="/assets/img/pifleet-dashboard.png" width="1080" height="660"
@@ -48,7 +62,7 @@
     </figcaption>
   </figure>
 
-  <h2>What it is</h2>
+  <h2 id="overview">What it is</h2>
   <p>
     PiFleet is an HTTP server with one HTML page. It reads <code>/proc</code> on the machine it
     runs on, runs a short shell command over SSH on the others, and keeps the last reading of each
@@ -91,7 +105,7 @@ python3 pifleet.py --set-password</code></pre>
     <code>--bind</code>, <code>--verbose</code>.
   </p>
 
-  <h2>Add a host</h2>
+  <h2 id="hosts">Add a host</h2>
   <p>
     SSH hosts are read with your key in batch mode, so the key has to work without a prompt. One
     line per machine:
@@ -104,7 +118,7 @@ ssh-copy-id pi@192.168.1.24</code></pre>
     be marked local so it is read from <code>/proc</code> instead of SSH.
   </p>
 
-  <h2>Keep it running</h2>
+  <h2 id="service">Keep it running</h2>
 <pre><code>sudo cp pifleet.service /etc/systemd/system/
 sudo systemctl enable --now pifleet
 journalctl -u pifleet -f</code></pre>
@@ -116,7 +130,7 @@ journalctl -u pifleet -f</code></pre>
   | sudo tee /etc/sudoers.d/pifleet
 sudo chmod 440 /etc/sudoers.d/pifleet</code></pre>
 
-  <h2>Agents</h2>
+  <h2 id="agents">Agents</h2>
   <p>
     An agent is for the machine you can't reach: behind NAT, no key, port 22 closed. It sends a
     report out to PiFleet and long-polls for queued commands, so it never needs an open port.
@@ -131,7 +145,7 @@ sudo chmod 440 /etc/sudoers.d/pifleet</code></pre>
     offline after about 30 seconds, with the time since the last report printed on the card.
   </p>
 
-  <h2>Commands</h2>
+  <h2 id="commands">Commands</h2>
   <p>
     Every card has a <strong>run</strong> button. The command goes to <code>sh</code> as your SSH
     user, or to the agent, and comes back with stdout, stderr, the exit code and how long it took.
@@ -147,7 +161,7 @@ sudo chmod 440 /etc/sudoers.d/pifleet</code></pre>
     <code>sudo -n</code> or <code>apt-get -y</code> instead.
   </p>
 
-  <h2>Security</h2>
+  <h2 id="security">Security</h2>
   <p>
     One password for the whole instance, 120,000 rounds of PBKDF2-SHA256, checked against the
     hash in <code>pifleet.json</code>. Sessions are random tokens in an <code>HttpOnly</code>,
@@ -160,7 +174,7 @@ sudo chmod 440 /etc/sudoers.d/pifleet</code></pre>
     own network, otherwise the password and cookie travel in the clear.
   </p>
 
-  <h2>Specs</h2>
+  <h2 id="specs">Specs</h2>
   <table>
     <tbody>
       <tr><td>Python</td><td>3.8 or newer, standard library only</td></tr>

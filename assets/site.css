@@ -30,6 +30,7 @@
   --dim: #9a948a;
   --rule: #26231f;
   --code: #15130f;
+  --link: #dd8354;
   --sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Bricolage", "Poppins", system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -107,14 +108,14 @@ li { margin: 0.35rem 0; }
 .dim { color: var(--dim); }
 
 a {
-  color: inherit;
+  color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: #4a453d;
+  text-decoration-color: currentColor;
   text-underline-offset: 3px;
 }
 
-a:hover { text-decoration-color: var(--text); }
+a:hover { color: var(--text); }
 
 .links {
   display: flex;
@@ -124,8 +125,29 @@ a:hover { text-decoration-color: var(--text); }
   font-size: 0.9rem;
 }
 
-.links a { color: var(--dim); text-decoration-color: #3a352e; }
+.links a { color: var(--link); }
 .links a:hover { color: var(--text); }
+
+/* contents at the top of a long page */
+.toc {
+  margin-top: 1.75rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.toc p { margin: 0 0 0.55rem; font-size: 0.82rem; color: var(--dim); }
+
+.toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+
+.toc li { margin: 0; }
 
 code {
   font: 400 0.875em/1.4 var(--mono);
@@ -149,6 +171,8 @@ pre .c { color: var(--dim); }
 /* screenshot */
 
 figure { margin: 2.75rem 0 0; }
+
+figure a { text-decoration: none; }
 
 figure img {
   display: block;
