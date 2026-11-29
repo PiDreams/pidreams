@@ -7,7 +7,7 @@ index.html              the studio: hero, what we make, projects, people, suppor
 pifleet/index.html      PiFleet: hero panel, docs, install, agents, commands, specs
 pifleet/demo/index.html the dashboard on sample data (filter, command sheet)
 assets/site.css         the whole theme: type, hairlines, cards, wave dividers
-assets/fonts/           Polysans, Cormorant Garamond, Poppins — self-hosted, no CDN
+assets/fonts/           Bricolage Grotesque, Cormorant Garamond, Poppins (self-hosted)
 404.html                themed not-found page
 CNAME                   pidreams.xyz
 ```
