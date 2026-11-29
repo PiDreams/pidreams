@@ -10,7 +10,7 @@
 </head>
 <body>
 
-<nav class="nav">
+<nav>
   <div class="inner">
     <a class="brand" href="/">pidreams</a>
     <div class="nav-links">
@@ -22,134 +22,73 @@
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap">
-    <h1 class="display wordmark">PiDreams</h1>
-    <p class="wm-line">
-      Small tools for Raspberry Pis and the <span class="accent">Linux boxes</span> beside them.
-    </p>
-  </div>
-</header>
+<main class="wrap">
 
-<div class="page-body">
-  <div class="wrap">
+  <h1>PiDreams</h1>
+  <p class="lede">Small tools for Raspberry Pis and the Linux boxes beside them.</p>
 
-    <div class="row">
-      <div class="label">Projects</div>
-      <div class="stack">
+  <h2>PiFleet 2.0.0</h2>
+  <p>
+    A dashboard for the machines on your network. CPU, memory, disk and temperature over SSH, or
+    from a small agent on the box you can't reach; a command runner on every host; reboot and
+    shutdown without opening a shell. One Python file, no database, about 37&nbsp;MB of memory
+    with five hosts.
+  </p>
+  <p class="links">
+    <a href="/pifleet/">docs</a>
+    <a href="/pifleet/demo/">demo</a>
+    <a href="https://github.com/PiDreams/PiFleet">source</a>
+  </p>
 
-        <div class="entry">
-          <h2>PiFleet <span class="ver">2.0.0</span></h2>
-          <p>
-            A dashboard for the machines on your network. CPU, memory, disk and temperature
-            over SSH, or from a small agent on the box you can't reach; a command runner on
-            every host; reboot and shutdown without opening a shell. One Python file, no
-            database, about 37&nbsp;MB of memory with five hosts.
-          </p>
-          <p class="links">
-            <a href="/pifleet/">docs</a>
-            <a href="/pifleet/demo/">demo</a>
-            <a href="https://github.com/PiDreams/PiFleet">source</a>
-          </p>
-        </div>
+  <h2>Everything else</h2>
+  <p>
+    Scripts, bots and half-finished ideas, published as they happen. Nothing is private, issues
+    are open, and none of it needs a subscription to read.
+  </p>
+  <p class="links">
+    <a href="https://github.com/PiDreams">github.com/PiDreams</a>
+  </p>
 
-        <div class="entry">
-          <h2>Everything else</h2>
-          <p>
-            Scripts, bots and half-finished ideas, published as they happen. Nothing is
-            private, issues are open, and none of it needs a subscription to read.
-          </p>
-          <p class="links">
-            <a href="https://github.com/PiDreams">github.com/PiDreams</a>
-          </p>
-        </div>
+  <h2>How it's built</h2>
+  <p>
+    Most of what we ship is a file you copy somewhere and run: no accounts, no telemetry, no
+    compose stack to debug at midnight. Where we could choose, we chose the version that survives
+    a dead SD card — state in one plain file, a password hash instead of a user table, defaults
+    that work before you edit anything.
+  </p>
 
-      </div>
-    </div>
+  <h2>People</h2>
+  <p>Kofu (founder) and Ryan (co-founder).</p>
+  <p>
+    Neither of us does this full time, which is why everything aims at being finished rather than
+    ambitious. Ideas that don't fit in a file tend to stay ideas.
+  </p>
 
-    <div class="row">
-      <div class="label">How it's built</div>
-      <div>
-        <p>
-          Most of what we ship is a file you copy somewhere and run. No accounts, no telemetry,
-          no compose stack to debug at midnight. When something has to listen on a port we say
-          so on its page, and we expect you to keep it behind your own network.
-        </p>
-        <p>
-          Where we could choose, we chose the version that survives a dead SD card: state in
-          one plain file, a password hash instead of a user table, and defaults that work
-          before you edit anything.
-        </p>
-      </div>
-    </div>
+  <h2>Support</h2>
+  <p>
+    PiFleet is free and stays free. Donations go into hardware, hosting and the electricity bill:
+    <a href="https://paypal.me/pidream">paypal.me/pidream</a>. If something breaks, an issue on
+    GitHub or a message in <a href="https://discord.gg/cGz5ckHxfj">Discord</a> is worth more to
+    us than money.
+  </p>
 
-    <div class="row">
-      <div class="label">People</div>
-      <div>
-        <dl class="pairs">
-          <dt>Kofu</dt>
-          <dd>founder</dd>
-          <dt>Ryan</dt>
-          <dd>co-founder</dd>
-        </dl>
-        <p style="margin-top:1.1rem">
-          Neither of us does this full time, which is why everything aims at being finished
-          rather than ambitious. Ideas that don't fit in a file tend to stay ideas.
-        </p>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="label">Support</div>
-      <div>
-        <p>
-          PiFleet is free and stays free. Donations go into hardware, hosting and the
-          electricity bill:
-          <a href="https://paypal.me/pidream">paypal.me/pidream</a>. If something breaks,
-          an issue on GitHub or a message in
-          <a href="https://discord.gg/cGz5ckHxfj">Discord</a> is worth more to us than money.
-        </p>
-      </div>
-    </div>
-
-  </div>
-</div>
+</main>
 
 <footer>
   <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a class="brand" href="/">pidreams</a>
-        <p>Two people, a few Raspberry Pis, and whatever we needed at the time.</p>
-      </div>
-      <div class="foot-nav">
-        <div class="foot-col">
-          <h4>Projects</h4>
-          <a href="/pifleet/">PiFleet docs</a>
-          <a href="/pifleet/demo/">PiFleet demo</a>
-          <a href="https://github.com/PiDreams">GitHub</a>
-        </div>
-        <div class="foot-col">
-          <h4>Elsewhere</h4>
-          <a href="https://discord.gg/cGz5ckHxfj">Discord</a>
-          <a href="https://paypal.me/pidream">PayPal</a>
-          <a href="mailto:hello@pidreams.xyz">hello@pidreams.xyz</a>
-        </div>
-      </div>
-    </div>
-    <div class="foot-bottom">
+    <div class="foot">
       <span>© 2026 PiDreams</span>
-      <span>Built on a Raspberry Pi, probably.</span>
+      <div class="foot-links">
+        <a href="/pifleet/">PiFleet</a>
+        <a href="/pifleet/demo/">Demo</a>
+        <a href="https://github.com/PiDreams">GitHub</a>
+        <a href="https://discord.gg/cGz5ckHxfj">Discord</a>
+        <a href="https://paypal.me/pidream">PayPal</a>
+        <a href="mailto:hello@pidreams.xyz">hello@pidreams.xyz</a>
+      </div>
     </div>
   </div>
 </footer>
-
-<script>
-  var nav = document.querySelector(".nav");
-  var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
-  onScroll();
-  addEventListener("scroll", onScroll, { passive: true });
-</script>
 
 </body>
 </html>
