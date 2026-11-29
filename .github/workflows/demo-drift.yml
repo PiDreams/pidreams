@@ -1,0 +1,53 @@
+name: demo drift
+
+# /pifleet/demo/ is the app's own dashboard with fixtures behind fetch, so it
+# goes stale whenever pifleet.py changes. This rebuilds the page in memory from
+# the app and fails if the committed one no longer matches - the same check as
+# `python3 tools/build-demo.py --check`, without having to remember to run it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      app_repo:
+        description: Repository holding pifleet.py
+        default: PiDreams/PiFleet
+      app_ref:
+        description: Branch or tag of that repository
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: demo matches PiFleet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get this site
+        uses: actions/checkout@v4
+
+      - name: Get the app it shows
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.app_repo || 'PiDreams/PiFleet' }}
+          ref: ${{ inputs.app_ref || 'main' }}
+          path: pifleet-src
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check the app is readable
+        run: |
+          if [ ! -f pifleet-src/pifleet.py ]; then
+            echo "::error title=pifleet.py not found::The demo is generated from the app's own dashboard, so this check needs pifleet.py. ${{ inputs.app_repo || 'PiDreams/PiFleet' }}@${{ inputs.app_ref || 'main' }} has no pifleet.py: publish the app there, or run this workflow with app_repo/app_ref pointing at where it lives."
+            exit 1
+          fi
+          python3 pifleet-src/pifleet.py --version
+
+      - name: Compare pifleet/demo against the app
+        run: python3 tools/build-demo.py --check --app pifleet-src/pifleet.py

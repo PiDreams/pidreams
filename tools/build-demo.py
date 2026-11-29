@@ -508,6 +508,7 @@ def main(argv=None):
         stop_app(proc)
 
     page = build(page_html, status, config)
+    rel = str(OUT.relative_to(ROOT)).replace("\\", "/")
     hosts = len(status.get("hosts") or [])
     summary = "PiFleet %s on %s: %d hosts, %d presets, %d bytes" % (
         status.get("version") or "?", app_note, hosts,
@@ -530,12 +531,20 @@ def main(argv=None):
         return 1
 
     previous = OUT.read_text(encoding="utf-8") if OUT.is_file() else None
+    if previous is not None:
+        try:
+            if canonical(previous) == canonical(page):
+                # The app still produces this page. Rewriting it would only
+                # swap the committed sample numbers for a fresh set, which is
+                # churn in a file people read diffs of - so leave it alone.
+                print("unchanged " + rel + " - same structure, kept the committed sample numbers")
+                return 0
+        except Stale:
+            pass
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
-    changed = previous != page
-    print(("wrote " if changed else "unchanged ") + str(OUT.relative_to(ROOT)).replace("\\", "/")
-          + " - " + summary)
+    print("wrote " + rel + " - " + summary)
     return 0
 
 
