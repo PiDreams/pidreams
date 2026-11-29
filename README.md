@@ -1,55 +1,55 @@
 # PiDreams website
 
-The static site behind **pifleet.pidreams.xyz**: the PiFleet product page, a demo of the
-dashboard, and the PiDreams studio page. Plain HTML and one stylesheet — no build step, no
-dependencies, no JavaScript framework.
+The static site for **pidreams.xyz** and the PiFleet docs. Plain HTML, one stylesheet, no
+build step, no dependencies.
 
 ```
-index.html          PiFleet landing: what it is, how it works, install steps, specs
-demo/index.html     static demo of the dashboard (sample data, nothing runs)
-studio/index.html   PiDreams studio: projects, team, activity, donate
-assets/site.css     the whole theme
-404.html            not-found page
-CNAME               pifleet.pidreams.xyz
+index.html            PiDreams studio: what we build, people, elsewhere, support
+pifleet/index.html    PiFleet documentation: what it is, install, hosts, agents, security
+pifleet/demo/         the dashboard with sample hosts (static, nothing runs)
+assets/site.css       the whole theme
+404.html              not found
+CNAME                 pidreams.xyz
 ```
 
-## Look and feel
+`pifleet.pidreams.xyz` is meant to land on `pidreams.xyz/pifleet/`. GitHub Pages gives a
+repository one custom domain, so that subdomain needs either a Cloudflare redirect rule
+(`pifleet.pidreams.xyz/*` → `https://pidreams.xyz/pifleet/$1`) or a second repository with
+its own Pages site.
 
-The palette, type and components are lifted from the PiFleet app itself, so the site and
-the product match: paper `#f3f2ec`, ink `#16150f`, hairlines, one burnt-orange accent
-`#b03a15`, serif headings, and monospace for anything numeric or labelled. All of it lives
-in `assets/site.css` as CSS variables at the top of the file — change those and the whole
-site follows.
-
-System fonts only (system-ui, Georgia, ui-monospace), so there is nothing to download and
-the pages stay under 30 KB each.
-
-## Publishing (GitHub Pages)
+## Publishing
 
 Settings → Pages → Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
-Custom domain: `pifleet.pidreams.xyz`, then tick **Enforce HTTPS** once the certificate is
-ready.
-
-DNS at your provider:
+The domain `pidreams.xyz` is already in `CNAME`; add the DNS records at your provider:
 
 | Type | Name | Value |
 | --- | --- | --- |
-| CNAME | `pifleet` | `pidreams.github.io` |
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| CNAME | `www` | `pidreams.github.io` |
 
-The site uses relative links, so it also works at `https://pidreams.github.io/pidreams/`
-before the domain is pointed (only `404.html` uses root-absolute paths, and it is only
-reached once the custom domain is live).
+Then tick **Enforce HTTPS** once the certificate is ready.
+
+Links are relative, so the site also works at `https://pidreams.github.io/pidreams/`
+before the domain is live.
+
+## Look and feel
+
+Palette, type and components come from the PiFleet app: paper `#f4f3ee`, ink `#17160f`,
+hairlines, one burnt-orange accent `#a83a15`, serif headings, monospace only for data and
+code. Everything is a CSS variable at the top of `assets/site.css` — change those and the
+whole site follows.
+
+Pages are plain text with a contents column, tables and code blocks: no cards, no hero
+image, no JavaScript on the docs page.
 
 ## Editing
 
-Open `index.html` and edit the markup — there is no templating. The install steps, prices,
-host names in the demo and team names are all literal text; search for the string you see
-on the page.
-
-To preview locally:
+There is no templating. Open the file for the page and edit the markup; the words on the
+page are the words in the file.
 
 ```bash
 cd pidreams
 python3 -m http.server 8090
-# http://127.0.0.1:8090/
+# http://127.0.0.1:8090/           studio
+# http://127.0.0.1:8090/pifleet/   docs
 ```
