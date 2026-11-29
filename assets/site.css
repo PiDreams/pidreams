@@ -361,73 +361,6 @@ img, svg { display: block; }
 }
 .shot figcaption code { font-family: var(--mono); color: rgba(233, 226, 216, 0.55); }
 
-/* ── console panel: kept for the demo and the one product shot ────────── */
-
-.panel {
-  position: relative;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(233, 226, 216, 0.03), rgba(233, 226, 216, 0.006)), var(--card-2);
-  overflow: hidden;
-}
-.panel-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem 0.9rem;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--bone-45);
-}
-.panel-bar .name { font-family: var(--sans); font-size: 0.82rem; letter-spacing: 0; text-transform: none; color: var(--bone); }
-.panel-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.65rem 0.9rem;
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bone-45);
-}
-
-.hosts { padding: 0.3rem 0.3rem 0.45rem; }
-.host {
-  display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.6rem 0.65rem;
-  border-radius: 8px;
-  font-size: 0.78rem;
-}
-.host + .host { border-top: 1px solid rgba(233, 226, 216, 0.05); }
-.host .id b { display: block; font-weight: 500; color: var(--bone); font-size: 0.82rem; }
-.host .id span { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--bone-45); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.host .bars { display: grid; gap: 3px; }
-.bar { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr) 2.4rem; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 10px; color: var(--bone-45); }
-.bar .track { height: 2px; border-radius: 2px; background: rgba(233, 226, 216, 0.12); overflow: hidden; }
-.bar .fill { display: block; height: 100%; background: var(--bone); opacity: 0.8; }
-.bar.hot .fill { background: var(--ember); opacity: 0.95; }
-.host .flag {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.4rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  color: var(--bone-45);
-  white-space: nowrap;
-}
-.host .flag.agent { color: var(--ember); border-color: rgba(184, 121, 79, 0.35); }
-.host .flag.off { color: var(--oxblood); border-color: rgba(141, 75, 69, 0.4); }
-
 /* ── documentation: contents rail on the left, text on the right ──────── */
 
 .doc {
@@ -598,8 +531,6 @@ footer {
   .row > .label { padding-top: 0; }
   .pairs { grid-template-columns: 1fr; gap: 0.15rem 0; }
   .pairs dd { margin-bottom: 0.5rem; }
-  .host { grid-template-columns: 1fr auto; row-gap: 0.5rem; }
-  .host .bars { grid-column: 1 / -1; }
   .prose h2 { font-size: 1.25rem; margin-top: 2.25rem; }
   .prose td:first-child { white-space: normal; }
   footer { margin-top: 3.5rem; }
