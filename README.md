@@ -26,7 +26,13 @@ directory rather than opening the files directly.
 
 ## Fonts
 
-PolysansBulky and PolysansSlimItalic are the display faces. Cormorant Garamond
-(headline accents, wordmark) and Poppins (body) are the OFL fonts, downloaded as
-latin-subset `woff2` into `assets/fonts/`; nothing is fetched from Google at
-runtime.
+Three faces, all OFL and all self-hosted as latin-subset `woff2` in
+`assets/fonts/` — nothing is fetched from Google at runtime:
+
+- **Bricolage Grotesque 700** — display headings (`.display`, `.prose h2`)
+- **Cormorant Garamond** — serif italic accents and the wordmark
+- **Poppins 400/500** — body text
+
+The earlier build used PolySans Bulky; that is a paid typeface by Gradient whose
+free downloads are personal-use trials that forbid redistribution, so it was
+replaced.
