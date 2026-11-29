@@ -177,12 +177,16 @@ img, svg { display: block; }
 
 /* the version-and-facts line under a product name */
 .spec-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.15rem;
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.02em;
   line-height: 1.7;
   color: rgba(233, 226, 216, 0.42);
 }
+.spec-line span { white-space: nowrap; }
 
 /* ── shell ────────────────────────────────────────────────────────────── */
 
@@ -330,6 +334,32 @@ img, svg { display: block; }
 .pairs { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.55rem 1.5rem; max-width: 34rem; }
 .pairs dt { font-size: 0.88rem; color: var(--bone); }
 .pairs dd { font-size: 0.88rem; color: var(--bone-60); }
+
+/* ── the screenshot plate ─────────────────────────────────────────────── */
+
+.shot {
+  margin: 0 auto 2.75rem;
+  padding: 0 1.5rem;
+  max-width: 1080px;
+}
+.shot a { display: block; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(233, 226, 216, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 24px 60px -34px #000;
+}
+.shot figcaption {
+  margin-top: 0.7rem;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: rgba(233, 226, 216, 0.35);
+}
+.shot figcaption code { font-family: var(--mono); color: rgba(233, 226, 216, 0.55); }
 
 /* ── console panel: kept for the demo and the one product shot ────────── */
 
