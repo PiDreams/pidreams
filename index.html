@@ -3,123 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PiDreams — a Raspberry Pi studio</title>
+<title>PiDreams</title>
 <meta name="description" content="PiDreams is a small studio building things for, and on, Raspberry Pis. Makers of PiFleet.">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-table.links td:last-child{white-space:nowrap}
-@media(max-width:700px){
-  table.links thead{display:none}
-  table.links tr{display:block;padding:11px 0;border-bottom:1px solid var(--rule)}
-  table.links td{display:block;border:0;padding:1px 0;white-space:normal}
-  table.links td:first-child{font-weight:620;padding-top:0}
-  table.links td:last-child{padding-top:7px}
-}
-</style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f4f3ee'/%3E%3Crect x='2' y='3' width='12' height='2.6' fill='%2317160f'/%3E%3Crect x='2' y='7' width='12' height='2.6' fill='%2317160f'/%3E%3Crect x='2' y='11' width='12' height='2.6' fill='%23a83a15'/%3E%3C/svg%3E">
 </head>
 <body>
 
-<div class="top">
-  <div class="wrap row">
-    <a class="brand" href="./">
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-        <rect x="0.5" y="1.5" width="15" height="3.4" fill="currentColor"></rect>
-        <rect x="0.5" y="6.3" width="15" height="3.4" fill="currentColor"></rect>
-        <rect x="0.5" y="11.1" width="15" height="3.4" fill="currentColor" opacity="0.4"></rect>
-      </svg>
-      PiDreams
-    </a>
-    <span class="ver">studio</span>
-    <nav class="nav">
-      <a class="on" href="./">Studio</a>
-      <a href="https://pifleet.pidreams.xyz/">PiFleet</a>
-      <a href="https://github.com/PiDreams" target="_blank" rel="noopener">GitHub</a>
-    </nav>
-  </div>
-</div>
+<div class="top"><div class="row">
+  <span class="brand">PiDreams</span> <span class="ver">studio</span>
+  <nav class="nav">
+    <a href="https://pifleet.pidreams.xyz/">pifleet</a>
+    <a href="https://github.com/PiDreams">github</a>
+    <a href="https://discord.gg/cGz5ckHxfj">discord</a>
+  </nav>
+</div></div>
 
-<div class="shell">
-  <aside class="side">
-    <div class="lbl">Contents</div>
-    <a href="#projects">Projects</a>
-    <a href="#people">People</a>
-    <a href="#elsewhere">Elsewhere</a>
-    <a href="#support">Support</a>
-  </aside>
+<h1>PiDreams</h1>
 
-  <main class="doc">
-    <h1>PiDreams</h1>
-    <p class="lede">
-      A small studio that builds things for, and on, Raspberry Pis.
-    </p>
-    <div class="meta">
-      <span>two people</span><span>raspberry-pi</span><span>open source</span>
-    </div>
+<p>A small studio that builds things for, and on, Raspberry Pis.</p>
 
-    <p>
-      We started PiDreams because we kept writing the same small tools for our own
-      Pis &mdash; a status page, a bot, a script that turns a fan on at 60&nbsp;&deg;C &mdash;
-      and figured other people might want them too. Everything we publish is open source,
-      runs on hardware you already own, and is small enough to read in a sitting.
-    </p>
+<p>
+  We started PiDreams because we kept writing the same small tools for our own Pis &mdash;
+  a status page, a bot, a script that turns a fan on at 60&nbsp;&deg;C &mdash; and figured
+  other people might want them too. Everything we publish is open source, runs on hardware
+  you already own, and is small enough to read in a sitting.
+</p>
 
-    <h2 id="projects">Projects</h2>
-    <table class="links">
-      <thead>
-        <tr><th>Project</th><th>What it is</th><th></th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>PiFleet</td>
-          <td>A dashboard for the Pis and servers on your network: live metrics over SSH or a
-            tiny agent, a command runner, reboot and shutdown. One Python file, no database.</td>
-          <td><a href="https://pifleet.pidreams.xyz/">Docs</a> &middot;
-            <a href="https://github.com/PiDreams/PiFleet" target="_blank" rel="noopener">GitHub</a></td>
-        </tr>
-        <tr>
-          <td>everything else</td>
-          <td>Scripts, bots and half-finished ideas, as they happen. Every repository is
-            public, so you can watch us learn in real time.</td>
-          <td><a href="https://github.com/PiDreams" target="_blank" rel="noopener">GitHub org</a></td>
-        </tr>
-      </tbody>
-    </table>
+<h2>Projects</h2>
 
-    <h2 id="people">People</h2>
-    <ul>
-      <li><strong>Kofu</strong> &mdash; founder</li>
-      <li><strong>Ryan</strong> &mdash; co-founder</li>
-    </ul>
+<ul>
+  <li>
+    <a href="https://pifleet.pidreams.xyz/">PiFleet</a> &mdash; a dashboard for the Pis and
+    servers on your network: live metrics over SSH or a tiny agent, a command runner, reboot
+    and shutdown. One Python file, no database.
+    (<a href="https://github.com/PiDreams/PiFleet">source</a>)
+  </li>
+  <li>
+    <a href="https://github.com/PiDreams">Everything else</a> &mdash; scripts, bots and
+    half-finished ideas, as they happen. Every repository is public.
+  </li>
+</ul>
 
-    <h2 id="elsewhere">Elsewhere</h2>
-    <ul>
-      <li><a href="https://github.com/PiDreams" target="_blank" rel="noopener">github.com/PiDreams</a>
-        &mdash; commits, releases, issues</li>
-      <li><a href="https://discord.gg/cGz5ckHxfj" target="_blank" rel="noopener">Discord</a>
-        &mdash; updates and whatever we are building that week</li>
-    </ul>
+<h2>People</h2>
 
-    <h2 id="support">Support</h2>
-    <p>
-      Donations go into hardware, hosting and the electricity bill:
-      <a href="https://paypal.me/pidream" target="_blank" rel="noopener">paypal.me/pidream</a>.
-      Opening an issue or telling us what broke is just as useful.
-    </p>
+<ul>
+  <li>Kofu &mdash; founder</li>
+  <li>Ryan &mdash; co-founder</li>
+</ul>
 
-    <div class="foot" style="margin-top:36px">
-      <div class="row">
-        <span>&copy; 2026 PiDreams &mdash; built on a Raspberry Pi, probably.</span>
-        <span class="links">
-          <a href="https://pifleet.pidreams.xyz/">PiFleet</a>
-          <a href="https://github.com/PiDreams" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://discord.gg/cGz5ckHxfj" target="_blank" rel="noopener">Discord</a>
-          <a href="https://paypal.me/pidream" target="_blank" rel="noopener">Donate</a>
-        </span>
-      </div>
-    </div>
-  </main>
-</div>
+<h2>Elsewhere</h2>
+
+<ul>
+  <li><a href="https://github.com/PiDreams">github.com/PiDreams</a> &mdash; commits, releases, issues</li>
+  <li><a href="https://discord.gg/cGz5ckHxfj">Discord</a> &mdash; updates and whatever we are building that week</li>
+</ul>
+
+<h2>Support</h2>
+
+<p>
+  Donations go into hardware, hosting and the electricity bill:
+  <a href="https://paypal.me/pidream">paypal.me/pidream</a>. Opening an issue or telling us
+  what broke is just as useful.
+</p>
+
+<hr>
+
+<footer>
+  &copy; 2026 PiDreams. Built on a Raspberry Pi, probably.
+</footer>
 
 </body>
 </html>
