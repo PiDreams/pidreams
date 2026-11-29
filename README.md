@@ -4,18 +4,15 @@ The static site for **pidreams.xyz** and the PiFleet docs. Plain HTML, one style
 build step, no dependencies.
 
 ```
-index.html            PiDreams studio: what we build, people, elsewhere, support
-pifleet/index.html    PiFleet documentation: what it is, install, hosts, agents, security
-pifleet/demo/         the dashboard with sample hosts (static, nothing runs)
-assets/site.css       the whole theme
-404.html              not found
-CNAME                 pidreams.xyz
+index.html        PiDreams studio: what we build, people, elsewhere, support
+assets/site.css   the whole theme
+404.html          not found
+CNAME             pidreams.xyz
 ```
 
-`pifleet.pidreams.xyz` is meant to land on `pidreams.xyz/pifleet/`. GitHub Pages gives a
-repository one custom domain, so that subdomain needs either a Cloudflare redirect rule
-(`pifleet.pidreams.xyz/*` → `https://pidreams.xyz/pifleet/$1`) or a second repository with
-its own Pages site.
+The PiFleet site is not in this repository: it lives in the `website` branch of
+**PiDreams/PiFleet** and is published at `pifleet.pidreams.xyz`, with its own Pages site and
+`CNAME` pointing at `pidreams.github.io`.
 
 ## Publishing
 
@@ -50,6 +47,5 @@ page are the words in the file.
 ```bash
 cd pidreams
 python3 -m http.server 8090
-# http://127.0.0.1:8090/           studio
-# http://127.0.0.1:8090/pifleet/   docs
+# http://127.0.0.1:8090/
 ```
