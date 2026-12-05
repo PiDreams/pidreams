@@ -9,6 +9,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # A push to PiDreams/PiFleet cannot trigger a workflow in this repository, so
+  # one weekly run picks up an app change that the demo has not followed.
+  schedule:
+    - cron: "23 5 * * 1"
   workflow_dispatch:
     inputs:
       app_repo:

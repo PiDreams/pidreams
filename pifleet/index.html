@@ -47,7 +47,6 @@
       <li><a href="#agents">Agents</a></li>
       <li><a href="#commands">Commands</a></li>
       <li><a href="#security">Security</a></li>
-      <li><a href="#specs">Specs</a></li>
     </ul>
   </nav>
 
@@ -64,29 +63,23 @@
 
   <h2 id="overview">What it is</h2>
   <p>
-    PiFleet is an HTTP server with one HTML page. It reads <code>/proc</code> on the machine it
-    runs on, runs a short shell command over SSH on the others, and keeps the last reading of each
-    host in memory so the page is instant to load. Hosts and the password hash live in
-    <code>pifleet.json</code>; there is no database and nothing to install beyond Python and an
+    An HTTP server with one HTML page. It reads <code>/proc</code> on the machine it runs on and
+    runs a short shell command over SSH on the others, keeping the last reading of each host in
+    memory so the page loads instantly. Hosts and the password hash live in
+    <code>pifleet.json</code>: no database, nothing to install beyond Python and an
     <code>ssh</code> client.
   </p>
-  <p>Each host gets a card with:</p>
   <ul>
     <li>CPU, memory and disk, plus CPU temperature and load average where the kernel exposes them</li>
     <li>uptime, kernel version and the distribution name</li>
-    <li>three buttons that matter: run a command, reboot, shut down</li>
+    <li>three buttons: run a command, reboot, shut down</li>
   </ul>
   <p>
-    Offline hosts stay on the page with the reason they failed, usually
-    <code>Connection timed out</code> or <code>Permission denied (publickey)</code>.
-    The <a href="/pifleet/demo/">demo</a> is that page running on sample hosts.
+    Offline hosts stay on the page with the reason they failed. The
+    <a href="/pifleet/demo/">demo</a> is that page running on sample hosts.
   </p>
 
   <h2 id="install">Quick start</h2>
-  <p>
-    Copy <code>pifleet.py</code> to the Pi that will serve the page — a Zero is fine. Nothing else
-    is needed; it imports only the standard library.
-  </p>
 <pre><code>git clone https://github.com/PiDreams/PiFleet
 cd PiFleet
 python3 pifleet.py --demo</code></pre>
@@ -101,27 +94,29 @@ python3 pifleet.py --demo</code></pre>
 python3 pifleet.py --set-password</code></pre>
   <p>
     The password is stored as a PBKDF2-SHA256 hash, so you can change it later without touching
-    the rest of the config. Options: <code>--config</code>, <code>--port</code>,
-    <code>--bind</code>, <code>--verbose</code>.
+    the rest of the config.
   </p>
 
   <h2 id="hosts">Add a host</h2>
   <p>
-    SSH hosts are read with your key in batch mode, so the key has to work without a prompt. One
-    line per machine:
+    SSH hosts are read with your key in batch mode, so the key has to work without a prompt:
   </p>
 <pre><code>ssh-keygen -t ed25519 -N ""
 ssh-copy-id pi@192.168.1.24</code></pre>
   <p>
-    Then press <strong>Add host</strong> and fill in a name, the address and the user. A
-    non-default key file goes in the last field, and a host that is the PiFleet machine itself can
-    be marked local so it is read from <code>/proc</code> instead of SSH.
+    Press <strong>Add host</strong> and fill in a name, the address and the user. A host that is
+    the PiFleet machine itself can be marked local so it is read from <code>/proc</code> instead of
+    SSH.
   </p>
 
   <h2 id="service">Keep it running</h2>
 <pre><code>sudo cp pifleet.service /etc/systemd/system/
 sudo systemctl enable --now pifleet
 journalctl -u pifleet -f</code></pre>
+  <p>
+    The unit expects the clone at <code>~/PiFleet</code>, the directory <code>git clone</code>
+    makes; edit <code>WorkingDirectory</code> and <code>ExecStart</code> if yours lives elsewhere.
+  </p>
   <p>
     Reboot and shutdown buttons need passwordless sudo for exactly two commands. Without the rule
     the buttons are greyed out and the rest of the page works as usual.
@@ -140,21 +135,17 @@ sudo chmod 440 /etc/sudoers.d/pifleet</code></pre>
 <pre><code>python3 pifleet-agent.py --server http://192.168.1.5:8080 --token &lt;token&gt;</code></pre>
   <p>
     It ships a unit file as well (<code>pifleet-agent.service</code>), and <code>--once</code>
-    sends a single report if you want to test the wiring. Each token is 32 characters and only
-    works for its own host; removing the host revokes it. An agent that stops reporting goes
-    offline after about 30 seconds, with the time since the last report printed on the card.
+    sends a single report if you want to test the wiring. Each token only works for its own host;
+    removing the host revokes it.
   </p>
 
   <h2 id="commands">Commands</h2>
   <p>
     Every card has a <strong>run</strong> button. The command goes to <code>sh</code> as your SSH
     user, or to the agent, and comes back with stdout, stderr, the exit code and how long it took.
+    Six presets are built in — uptime, disk, memory, top, failed units, reboot needed — with a 60
+    second timeout and 20 KB of output.
   </p>
-  <ul>
-    <li>Six presets: uptime, disk, memory, top, failed units, reboot needed</li>
-    <li>60 second timeout, 20 KB of output, both adjustable in the config</li>
-    <li>up arrow recalls the last command for that host</li>
-  </ul>
   <p>
     There is no TTY, so interactive programs won't work. <code>htop</code>, <code>nano</code> and
     <code>sudo</code> password prompts all hang until the timeout; use <code>top -b -n1</code>,
@@ -165,31 +156,13 @@ sudo chmod 440 /etc/sudoers.d/pifleet</code></pre>
   <p>
     One password for the whole instance, 120,000 rounds of PBKDF2-SHA256, checked against the
     hash in <code>pifleet.json</code>. Sessions are random tokens in an <code>HttpOnly</code>,
-    <code>SameSite=Lax</code> cookie; they live in memory, so restarting PiFleet signs everyone
-    out. Requests that change something also have to carry a matching <code>Origin</code> header,
-    which stops another site from driving your dashboard.
+    <code>SameSite=Lax</code> cookie and live in memory, so restarting PiFleet signs everyone out.
+    Requests that change something also have to carry a matching <code>Origin</code> header.
   </p>
   <p>
-    PiFleet speaks plain HTTP. Put it behind Caddy, nginx or a VPN before exposing it outside your
-    own network, otherwise the password and cookie travel in the clear.
-  </p>
-
-  <h2 id="specs">Specs</h2>
-  <table>
-    <tbody>
-      <tr><td>Python</td><td>3.8 or newer, standard library only</td></tr>
-      <tr><td>Dependencies</td><td>none — no pip, no database, no container</td></tr>
-      <tr><td>Files</td><td><code>pifleet.py</code> and <code>pifleet-agent.py</code>, about 85 KB</td></tr>
-      <tr><td>Memory</td><td>~37 MB RSS with five hosts</td></tr>
-      <tr><td>Code</td><td>1671 lines: 984 Python, 87 login page, 600 dashboard</td></tr>
-      <tr><td>Tested on</td><td>Raspberry Pi OS, Debian, Alpine, Windows</td></tr>
-    </tbody>
-  </table>
-
-  <p>
-    <strong>Before you expose it:</strong> PiFleet is a dashboard for your own network. It has one
-    login and no per-user permissions, so anyone who reaches the port sees every host and can run
-    commands on them.
+    There is one login and no per-user permissions, so anyone who reaches the port sees every host
+    and can run commands on them. PiFleet speaks plain HTTP: put it behind Caddy, nginx or a VPN
+    before exposing it outside your own network.
   </p>
 
 </main>

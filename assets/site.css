@@ -184,14 +184,6 @@ figure img {
 
 figcaption { margin-top: 0.6rem; font-size: 0.82rem; color: var(--dim); }
 
-/* specs */
-
-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9rem; }
-
-td { padding: 0.5rem 0; border-top: 1px solid var(--rule); vertical-align: top; }
-
-td:first-child { width: 8.5rem; padding-right: 1rem; color: var(--dim); }
-
 /* footer */
 
 footer { border-top: 1px solid var(--rule); padding: 1.4rem 0 2.5rem; font-size: 0.82rem; color: var(--dim); }
@@ -213,5 +205,4 @@ footer a:hover { color: var(--text); }
   .wrap { padding: 0 1.25rem; }
   nav .inner { padding: 0.9rem 1.25rem; }
   main { padding-top: 2.5rem; }
-  td:first-child { width: 6.5rem; }
 }
